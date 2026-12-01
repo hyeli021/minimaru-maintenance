@@ -76,13 +76,15 @@ const FormPage = () => {
     firstInvalid.focus({ preventScroll: true });
   }, [errors]);
 
-  useEffect(() => {
-    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
-      e.preventDefault();
-      e.returnValue = '';
-    };
-    window.addEventListener('beforeunload', handleBeforeUnload);
-  }, []);
+ useEffect(() => {
+  const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+    e.preventDefault();
+    e.returnValue = '';
+  };
+  window.addEventListener('beforeunload', handleBeforeUnload);
+
+  return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+}, []);
 
   if (!isLoggedIn || !schedule) return null;
 
