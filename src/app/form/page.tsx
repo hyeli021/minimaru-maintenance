@@ -5,7 +5,7 @@ import { useOverlay } from '@toss/use-overlay';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Button from '@/components/common/Button';
 import PageLayout from '@/components/common/PageLayout';
 import FormController from '@/components/form/FormController';
@@ -42,6 +42,7 @@ const FormPage = () => {
   const lastSavedAt = useAtomValue(lastSavedAtAtom);
   const setLastSavedAt = useSetAtom(lastSavedAtAtom);
   const [errors, setErrors] = useState<FieldErrors>({});
+  const initialFormRef = useRef<string | null>(null);
 
   const { data: schedule } = useScheduleQuery();
   const { data: status } = useFormStatusQuery();
@@ -70,11 +71,22 @@ const FormPage = () => {
   }, [isHydrated, isDraftLoaded, draft, user, setForm, setIsHydrated, setLastSavedAt]);
 
   useEffect(() => {
-    const firstInvalid = document.querySelector<HTMLElement>('[aria-invalid="true"]');
-    if (!firstInvalid) return;
-    firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    firstInvalid.focus({ preventScroll: true });
-  }, [errors]);
+  if (!isHydrated || initialFormRef.current !== null) return;
+  initialFormRef.current = JSON.stringify(form);
+}, [isHydrated, form]);
+
+  useEffect(() => {
+  if (initialFormRef.current === null) return;
+  if (JSON.stringify(form) === initialFormRef.current) return;
+
+  const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+    e.preventDefault();
+    e.returnValue = '';
+  };
+  window.addEventListener('beforeunload', handleBeforeUnload);
+
+  return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+}, [form]);
 
  useEffect(() => {
   const handleBeforeUnload = (e: BeforeUnloadEvent) => {

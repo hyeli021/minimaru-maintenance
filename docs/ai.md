@@ -25,3 +25,8 @@
 - AI 활용: 홈과 useLoginGuard의 token.exists() 미구독 문제, 로그아웃 시 원서 atom과 react-query 캐시가 남는 문제를 지적받고 수정안을 안내받았다
 - 직접 수행: useSyncExternalStore 구독으로 변경하고 resetFormAtoms를 추가해 로그아웃 시 초기화하도록 수정한 뒤 타입 검사와 계정 전환 동작을 확인했다
 - 규칙: 인증 상태는 token.exists() 직접 호출 대신 useSyncExternalStore(token.subscribe, token.exists, () => false)로 구독한다
+
+## 2026-12-1 — 원서 변경 시에만 이탈 경고 표시
+- 질문 요약: 아무것도 입력하지 않아도 이탈 경고가 뜨는 문제를 고치고 싶다고 요청했다
+- AI 활용: createInitialForm과 비교하면 사용자 정보가 미리 채워져 항상 변경으로 판정된다는 점을 안내받고, 준비 시점의 값을 기준으로 비교하는 방법을 적용했다
+- 직접 수행: useRef에 기준값을 저장하고 변경된 경우에만 beforeunload를 등록하도록 수정한 뒤 타입 검사와 화면 동작을 확인했다
