@@ -27,3 +27,10 @@
 - 수정: 홈과 useLoginGuard에서 useSyncExternalStore로 토큰을 구독하도록 변경하고, 로그아웃 시 resetFormAtoms()와 queryClient.clear()를 호출하도록 수정했다
 - 검증: npm run check-types 통과
 - 화면 확인: 원서 작성 중 로그아웃하면 /login으로 이동하고, 다른 계정으로 로그인하면 홈에 새 계정 이름이 표시되며 원서가 빈 상태로 시작하는 것을 확인했다
+
+## 2026-12-1 — 원서 작성 페이지 이탈 경고 리스너 정리
+- 증상: 원서 작성 화면을 벗어난 뒤에도 beforeunload 리스너가 남아 있는 문제
+- 원인: useEffect에서 addEventListener만 하고 cleanup 함수를 반환하지 않았다
+- 수정: 컴포넌트 언마운트 시 removeEventListener로 리스너를 제거하도록 cleanup을 추가했다
+- 검증: npm run check-types 통과
+- 화면 확인: 새로고침과 탭 닫기에서 이탈 경고가 정상 동작하고, 원서 화면을 벗어난 뒤 경고가 남지 않는 것을 확인했다

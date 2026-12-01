@@ -25,3 +25,10 @@
 - AI 활용: 홈과 useLoginGuard의 token.exists() 미구독 문제, 로그아웃 시 원서 atom과 react-query 캐시가 남는 문제를 지적받고 수정안을 안내받았다
 - 직접 수행: useSyncExternalStore 구독으로 변경하고 resetFormAtoms를 추가해 로그아웃 시 초기화하도록 수정한 뒤 타입 검사와 계정 전환 동작을 확인했다
 - 규칙: 인증 상태는 token.exists() 직접 호출 대신 useSyncExternalStore(token.subscribe, token.exists, () => false)로 구독한다
+
+## 2026-12-1 — 원서 작성 페이지 이탈 경고 리스너 정리
+- 질문 요약: 사이트의 남은 문제를 이어서 확인하고, beforeunload 리스너 누수를 어떻게 고칠지 안내받았다
+- AI 활용: useEffect에서 addEventListener만 하고 cleanup을 반환하지 않은 점을 지적받고 수정안을 안내받았다
+- 직접 수행: removeEventListener를 cleanup으로 추가하고 타입 검사와 이탈 경고 동작을 확인했다
+- 참고: beforeunload는 새로고침·탭 닫기에만 반응하고, 앱 내부 링크 이동에는 발생하지 않는다
+
