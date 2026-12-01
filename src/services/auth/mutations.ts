@@ -4,6 +4,8 @@ import { token } from '@/utils/token';
 import { getErrorMessage } from '@/utils/error';
 import type { LoginRequest, SignUpRequest } from './api';
 import { deleteLogout, patchVerification, postLogin, postSignUp, postVerification } from './api';
+import { useQueryClient } from '@tanstack/react-query';
+import { resetFormAtoms } from '@/stores';
 
 export const useLoginMutation = (onError: (message: string) => void) => {
   const router = useRouter();
@@ -20,11 +22,14 @@ export const useLoginMutation = (onError: (message: string) => void) => {
 
 export const useLogoutMutation = () => {
   const router = useRouter();
+  const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: deleteLogout,
     onSettled: () => {
       token.clear();
+      resetFormAtoms();
+      queryClient.clear();
       router.push('/login');
     },
   });

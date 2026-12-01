@@ -1,10 +1,11 @@
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { token } from '@/utils/token';
+import { useSyncExternalStore } from 'react';
 
 export const useLoginGuard = () => {
   const router = useRouter();
-  const isLoggedIn = token.exists();
+  const isLoggedIn = useSyncExternalStore(token.subscribe, token.exists, () => false);
 
   useEffect(() => {
     if (!isLoggedIn) {
