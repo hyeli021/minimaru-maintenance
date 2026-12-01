@@ -1,5 +1,6 @@
 'use client';
 
+import { useSyncExternalStore } from 'react';
 import styled from '@emotion/styled';
 import Link from 'next/link';
 import Button from '@/components/common/Button';
@@ -25,7 +26,7 @@ const MainPage = () => {
   const { data: schedule } = useScheduleQuery();
   const { data: status } = useFormStatusQuery();
   const { data: user } = useUserQuery();
-  const isLoggedIn = token.exists();
+  const isLoggedIn = useSyncExternalStore(token.subscribe, token.exists, () => false);
 
   if (!schedule) return null;
 
