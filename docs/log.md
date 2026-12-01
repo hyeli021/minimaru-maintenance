@@ -20,3 +20,10 @@
 - 수정: 토큰 저장·삭제 시 변경 이벤트를 발생시키고, 헤더에서 useSyncExternalStore로 로그인 상태를 구독하도록 변경했다
 - 검증: npm run check-types 및 git diff --check 통과
 - 화면 확인: 재로그인 후 새로고침 없이 헤더에 사용자 이름이 표시되는 것을 확인했다
+
+## 2026-11-19 — 로그인 상태 구독 및 로그아웃 시 원서 데이터 초기화
+- 증상: 로그아웃 후에도 홈 화면에 로그인 버튼이 그대로 남고, 계정을 바꾸면 이전 사용자의 원서가 표시되는 문제
+- 원인: 홈과 useLoginGuard가 token.exists()를 읽기만 하고 토큰 변경을 구독하지 않았고, 로그아웃 시 원서 atom과 react-query 캐시를 비우지 않았다
+- 수정: 홈과 useLoginGuard에서 useSyncExternalStore로 토큰을 구독하도록 변경하고, 로그아웃 시 resetFormAtoms()와 queryClient.clear()를 호출하도록 수정했다
+- 검증: npm run check-types 통과
+- 화면 확인: 원서 작성 중 로그아웃하면 /login으로 이동하고, 다른 계정으로 로그인하면 홈에 새 계정 이름이 표시되며 원서가 빈 상태로 시작하는 것을 확인했다
