@@ -3,10 +3,8 @@
 import styled from '@emotion/styled';
 import { useOverlay } from '@toss/use-overlay';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import Button from '@/components/common/Button';
 import PageLayout from '@/components/common/PageLayout';
 import FormController from '@/components/form/FormController';
 import ProgressBar from '@/components/form/ProgressBar';
@@ -29,7 +27,6 @@ import { useUserQuery } from '@/services/user/queries';
 import { formAtom, formStepAtom, isFormHydratedAtom, lastSavedAtAtom } from '@/stores';
 import color from '@/styles/color';
 import font from '@/styles/font';
-import { getPhase } from '@/utils/schedule';
 
 const FormPage = () => {
   const isLoggedIn = useLoginGuard();
@@ -71,52 +68,38 @@ const FormPage = () => {
   }, [isHydrated, isDraftLoaded, draft, user, setForm, setIsHydrated, setLastSavedAt]);
 
   useEffect(() => {
-  if (!isHydrated || initialFormRef.current !== null) return;
-  initialFormRef.current = JSON.stringify(form);
-}, [isHydrated, form]);
+    if (!isHydrated || initialFormRef.current !== null) return;
+    initialFormRef.current = JSON.stringify(form);
+  }, [isHydrated, form]);
 
   useEffect(() => {
-  if (initialFormRef.current === null) return;
-  if (JSON.stringify(form) === initialFormRef.current) return;
+    if (initialFormRef.current === null) return;
+    if (JSON.stringify(form) === initialFormRef.current) return;
 
-  const handleBeforeUnload = (e: BeforeUnloadEvent) => {
-    e.preventDefault();
-    e.returnValue = '';
-  };
-  window.addEventListener('beforeunload', handleBeforeUnload);
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    window.addEventListener('beforeunload', handleBeforeUnload);
 
-  return () => window.removeEventListener('beforeunload', handleBeforeUnload);
-}, [form]);
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+  }, [form]);
 
- useEffect(() => {
-  const handleBeforeUnload = (e: BeforeUnloadEvent) => {
-    e.preventDefault();
-    e.returnValue = '';
-  };
-  window.addEventListener('beforeunload', handleBeforeUnload);
-
-  return () => window.removeEventListener('beforeunload', handleBeforeUnload);
-}, []);
-
-  if (!isLoggedIn || !schedule) return null;
-
-  const phase = getPhase(schedule);
-  if (phase !== 'APPLICATION') {
+  if (!isLoggedIn || !schedule) {
     return (
       <PageLayout title="원서 작성">
-        <Notice>
-          {phase === 'BEFORE_APPLICATION'
-            ? '아직 원서 접수 기간이 아닙니다.'
-            : '원서 접수가 마감되었습니다.'}
-          <Link href="/">
-            <Button variant="secondary">홈으로</Button>
-          </Link>
-        </Notice>
+        <Notice>원서를 불러오는 중입니다...</Notice>
       </PageLayout>
     );
   }
 
-  if (!isHydrated) return null;
+  if (!isHydrated) {
+    return (
+      <PageLayout title="원서 작성">
+        <Notice>원서를 준비하는 중입니다...</Notice>
+      </PageLayout>
+    );
+  }
 
   const handleNext = () => {
     const nextErrors = validateStep(step, form);

@@ -28,7 +28,13 @@ const MainPage = () => {
   const { data: user } = useUserQuery();
   const isLoggedIn = useSyncExternalStore(token.subscribe, token.exists, () => false);
 
-  if (!schedule) return null;
+  if (!schedule) {
+  return (
+    <PageLayout>
+      <Loading>전형 일정을 불러오는 중입니다...</Loading>
+    </PageLayout>
+  );
+}
 
   const phase = getPhase(schedule);
 
@@ -160,4 +166,11 @@ const ScheduleItem = styled.li`
     flex-direction: column;
     gap: 4px;
   }
+`;
+const Loading = styled.p`
+  ${font.p1};
+  padding: 40px;
+  border-radius: 12px;
+  color: ${color.gray600};
+  background-color: ${color.gray100};
 `;
