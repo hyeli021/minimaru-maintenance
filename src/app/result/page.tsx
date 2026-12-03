@@ -5,11 +5,11 @@ import PageLayout from '@/components/common/PageLayout';
 import { useLoginGuard } from '@/hooks/useLoginGuard';
 import { useResultQuery } from '@/services/result/queries';
 import { useScheduleQuery } from '@/services/schedule/queries';
+import { getPhase } from '@/utils/schedule';
 import color from '@/styles/color';
 import font from '@/styles/font';
 import type { Result } from '@/types/result';
 import { getErrorMessage } from '@/utils/error';
-import { getPhase } from '@/utils/schedule';
 
 const ResultCard = ({
   title,
@@ -47,7 +47,13 @@ const ResultPage = () => {
   const first = useResultQuery('first', isLoggedIn && isFirstAnnounced);
   const final = useResultQuery('final', isLoggedIn && isFinalAnnounced);
 
-  if (!isLoggedIn || !schedule) return null;
+  if (!isLoggedIn || !schedule) {
+  return (
+    <PageLayout title="결과 확인" width="640px">
+      <Empty>결과를 불러오는 중입니다...</Empty>
+    </PageLayout>
+  );
+}
 
   return (
     <PageLayout title="결과 확인" width="640px">
