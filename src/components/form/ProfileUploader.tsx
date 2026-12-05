@@ -22,6 +22,7 @@ const ProfileUploader = ({ url, onChange }: ProfileUploaderProps) => {
 
   const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
 
     if (!ALLOWED_TYPES.includes(file.type)) {

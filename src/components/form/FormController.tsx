@@ -10,6 +10,7 @@ import font from '@/styles/font';
 interface FormControllerProps {
   step: number;
   lastSavedAt: string | null;
+  hasDraft: boolean;
   onPrev: () => void;
   onNext: () => void;
   onSave: () => void;
@@ -19,6 +20,7 @@ interface FormControllerProps {
 const FormController = ({
   step,
   lastSavedAt,
+  hasDraft,
   onPrev,
   onNext,
   onSave,
@@ -31,7 +33,9 @@ const FormController = ({
       <SavedAt>
         {lastSavedAt
           ? `마지막 저장 ${dayjs(lastSavedAt).format('HH:mm:ss')}`
-          : '저장된 내용이 없습니다'}
+          : hasDraft
+            ? '임시저장된 원서를 불러왔습니다'
+            : '저장된 내용이 없습니다'}
       </SavedAt>
       <Buttons>
         <Button variant="secondary" onClick={onSave}>

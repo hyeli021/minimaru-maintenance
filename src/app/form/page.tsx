@@ -165,6 +165,7 @@ const FormPage = () => {
       <FormController
         step={step}
         lastSavedAt={lastSavedAt}
+        hasDraft={Boolean(draft)}
         onPrev={handlePrev}
         onNext={handleNext}
         onSave={() => saveDraft(form)}
