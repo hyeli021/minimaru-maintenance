@@ -78,3 +78,15 @@ AI가 처음에 안내한 파일 구조와 실제 구조가 달라서, `SubmitCo
 - AI 활용: `z.coerce.number`가 `''`를 0으로 바꾸는 동작이 원인임을 확인하고 문자열 기반 검증안을 적용했다
 - 직접 확인하고 고친 부분: 빈 값과 0~100 범위를 검증하는 `gedScore` 스키마로 교체했다
 - 검증: `pnpm check-types`, `pnpm lint`, `pnpm build` 통과
+
+## 2026-12-05 - 원서 제출 실패 메시지 개선
+- 요청 내용: 제출 실패 시 서버 사유가 제대로 보이지 않는 문제
+- AI 활용: 에러 메시지 처리 유틸(`getErrorMessage`)이 이미 있고 다른 mutation에서 쓰이는 것을 확인해 동일하게 적용하도록 안내받았다
+- 직접 확인하고 고친 부분: 제출 mutation의 `onError`에서 `getErrorMessage(error, 기본 메시지)`를 사용하도록 수정했다
+- 검증: `pnpm check-types`, `pnpm lint`, `pnpm build` 통과
+
+## 2026-12-05 - 원서 접수 기간 외 작성 차단
+- 요청 내용: 접수 기간이 아닐 때 원서 작성 페이지 접근을 막아 달라는 요청
+- AI 활용: 일정 단계 계산 함수(`getPhase`)와 `Schedule` 타입을 확인하고, `BEFORE_APPLICATION`/`AFTER_APPLICATION` 구분에 따라 안내 문구를 나누는 방향을 안내받았다
+- 직접 확인하고 고친 부분: `form/page.tsx`에 `getPhase` 가드를 추가하고, 기간 외에는 홈 이동 버튼이 있는 안내 화면을 보여주도록 했다
+- 검증: `pnpm check-types`, `pnpm lint`, `pnpm build` 통과
