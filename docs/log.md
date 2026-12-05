@@ -49,3 +49,9 @@
 - 모달이 열리면 안쪽 첫 버튼으로 포커스 이동, Tab, Shift+Tab이 모달 안에서만 돌리기,ESC로 모달 닫기
 - 추가: `Modal`에 `role="dialog"`, `aria-modal`, `aria-labelledby` 속성 추가
 - 검증: `npm run check-types` 통과, 모달에서 Tab·ESC·포커스 복귀 직접 확인
+
+## 2026-12-05 - 자기소개서·학업계획서 줄바꿈 글자 수 계산 수정
+- 문제: 자기소개서·학업계획서를 1000자 이내로 보여 제출했는데 서버에서 "글자 수 제한을 초과했습니다"로 거부됨
+- 원인: 화면 표시와 클라이언트 검증은 줄바꿈을 1자로 세지만, 서버는 CRLF(2자)로 계산해 실제 글자 수가 더 컸음
+- 수정: 서버와 동일하게 `\r?\n`을 `\r\n`으로 환산하는 `getDocumentLength`를 `src/utils/form.ts`에 추가하고, `DocumentStep`의 카운터·안내 문구와 `documentSchema` 검증에 적용
+- 검증: `npm run check-types`, `pnpm lint`, `pnpm build` 통과. '안녕하세요'를 한 글자씩 줄바꿈하면 9자에서 13자로 계산되는 것을 확인
