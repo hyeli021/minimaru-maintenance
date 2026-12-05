@@ -54,3 +54,9 @@ AI가 처음에 안내한 파일 구조와 실제 구조가 달라서, `SubmitCo
   - `getDocumentLength`를 `src/utils/form.ts`에 추가해 `\r?\n`을 `\r\n`으로 치환한 뒤 길이를 계산하도록 서버 로직과 맞췄다
   - `DocumentStep`의 글자 수 카운터·안내 문구와 `schemas/form.ts`의 `documentSchema` 검증에 적용했다
 - 검증: `npm run check-types`, `pnpm lint`, `pnpm build` 통과
+
+## 2026-12-05 - 토큰 재발급 동시 요청 처리
+- 요청 내용: accessToken 만료 후 새로고침하면 간헐적으로 로그아웃되는 문제
+- AI 활용: refreshToken이 1회용으로 회전하기 때문에 동시에 재발급하면 하나만 성공한다는 점을 확인하고, 재발급 요청을 하나로 공유하는 single-flight 패턴을 적용하도록 안내받았다
+- 직접 확인하고 고친 부분: `instance.ts`에서 진행 중인 재발급 Promise를 재사용하고, 실패 시 만료 안내·로그인 이동이 중복되지 않도록 처리했다
+- 검증: `pnpm check-types`, `pnpm lint`, `pnpm build` 통과

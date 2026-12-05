@@ -55,3 +55,9 @@
 - 원인: 화면 표시와 클라이언트 검증은 줄바꿈을 1자로 세지만, 서버는 CRLF(2자)로 계산해 실제 글자 수가 더 컸음
 - 수정: 서버와 동일하게 `\r?\n`을 `\r\n`으로 환산하는 `getDocumentLength`를 `src/utils/form.ts`에 추가하고, `DocumentStep`의 카운터·안내 문구와 `documentSchema` 검증에 적용
 - 검증: `npm run check-types`, `pnpm lint`, `pnpm build` 통과. '안녕하세요'를 한 글자씩 줄바꿈하면 9자에서 13자로 계산되는 것을 확인
+
+## 2026-12-05 - 토큰 재발급 동시 요청 처리
+- 문제: accessToken(1분) 만료 후 페이지를 새로고침하면 여러 API가 동시에 401이 나고, refreshToken이 1회용이라 일부 재발급이 실패해 강제 로그아웃됨
+- 원인: 응답 인터셉터가 401마다 각자 재발급을 호출했고, 진행 중인 재발급을 하나로 묶는 처리가 없었음
+- 수정: `instance.ts`에서 진행 중인 재발급 Promise를 공유하도록 single-flight로 변경하고, 재발급 실패 시 만료 안내·로그인 이동은 한 번만 처리하도록 함
+- 검증: `pnpm check-types`, `pnpm lint`, `pnpm build` 통과
