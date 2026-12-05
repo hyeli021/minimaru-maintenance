@@ -24,7 +24,7 @@ const PHASE_MESSAGE: Record<Phase, string> = {
 
 const MainPage = () => {
   const { data: schedule } = useScheduleQuery();
-  const { data: status } = useFormStatusQuery();
+  const { data: status, isLoading: isStatusLoading } = useFormStatusQuery();
   const { data: user } = useUserQuery();
   const isLoggedIn = useSyncExternalStore(token.subscribe, token.exists, () => false);
 
@@ -57,6 +57,9 @@ const MainPage = () => {
       return <Badge>원서 제출 완료</Badge>;
     }
     if (phase === 'APPLICATION') {
+      if (isStatusLoading) {
+        return <Button disabled>불러오는 중...</Button>;
+      }
       return (
         <Link href="/form">
           <Button>{status === 'DRAFT' ? '이어서 작성하기' : '원서 작성하기'}</Button>
