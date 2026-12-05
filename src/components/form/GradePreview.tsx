@@ -5,7 +5,7 @@ import { MAX_ATTENDANCE_SCORE, MAX_SUBJECT_SCORE, MAX_VOLUNTEER_SCORE } from '@/
 import color from '@/styles/color';
 import font from '@/styles/font';
 import type { Form } from '@/types/form';
-import { calculateScores, calculateTotalScore } from '@/utils/grade';
+import { calculateScores, calculateTotalScore, roundScore } from '@/utils/grade';
 
 const GradePreview = ({ form }: { form: Form }) => {
   const { subject, attendance, volunteer } = calculateScores(form);
@@ -15,7 +15,7 @@ const GradePreview = ({ form }: { form: Form }) => {
       <Item>
         <span>교과</span>
         <strong>
-          {subject} / {MAX_SUBJECT_SCORE}
+          {roundScore(subject)} / {MAX_SUBJECT_SCORE}
         </strong>
       </Item>
       <Item>
