@@ -90,3 +90,15 @@ AI가 처음에 안내한 파일 구조와 실제 구조가 달라서, `SubmitCo
 - AI 활용: 일정 단계 계산 함수(`getPhase`)와 `Schedule` 타입을 확인하고, `BEFORE_APPLICATION`/`AFTER_APPLICATION` 구분에 따라 안내 문구를 나누는 방향을 안내받았다
 - 직접 확인하고 고친 부분: `form/page.tsx`에 `getPhase` 가드를 추가하고, 기간 외에는 홈 이동 버튼이 있는 안내 화면을 보여주도록 했다
 - 검증: `pnpm check-types`, `pnpm lint`, `pnpm build` 통과
+
+## 2026-12-05 - 회원가입 인증 타이머 정리
+- 요청 내용: 인증번호 재요청 시 타이머가 중복 실행되는 문제
+- AI 활용: `setInterval` 반환값을 저장하지 않아 정리가 불가능한 구조임을 확인하고, ref 보관 + clearInterval + 언마운트 cleanup 패턴을 안내받았다
+- 직접 확인하고 고친 부분: `timerRef`를 추가해 재요청·인증 성공·언마운트 시 타이머를 정리하도록 수정했다
+- 검증: `pnpm check-types`, `pnpm lint`, `pnpm build` 통과
+
+## 2026-12-05 - 제출 완료 일시 한국어 표기
+- 요청 내용: 제출 완료 화면 날짜가 영어로 표시되는 문제
+- AI 활용: dayjs는 기본이 영어 로케일이라 `dayjs/locale/ko` import와 `.locale('ko')` 지정이 필요하다는 점을 안내받았다
+- 직접 확인하고 고친 부분: 완료 페이지에서 한국어 로케일을 적용해 오전/오후와 요일이 한국어로 나오도록 했다
+- 검증: `pnpm check-types`, `pnpm lint`, `pnpm build` 통과

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import type { FormEvent } from 'react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AuthCard, AuthFooter, AuthTitle, Hint, InlineRow } from '@/components/auth/AuthCard';
 import Button from '@/components/common/Button';
 import Input from '@/components/common/Input';
@@ -28,6 +28,7 @@ const SignUpPage = () => {
   const [isCodeSent, setIsCodeSent] = useState(false);
   const [isVerified, setIsVerified] = useState(false);
   const [remaining, setRemaining] = useState(0);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const { mutate: requestVerification, isPending: isRequesting } = useRequestVerificationMutation();
   const { mutate: verify } = useVerifyMutation();
@@ -36,12 +37,29 @@ const SignUpPage = () => {
   const handleChange = (key: keyof typeof values) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setValues((prev) => ({ ...prev, [key]: e.target.value }));
 
+  const stopTimer = () => {
+    if (timerRef.current !== null) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+  };
+
   const startTimer = () => {
+    stopTimer();
     setRemaining(180);
-    setInterval(() => {
+    timerRef.current = setInterval(() => {
       setRemaining((prev) => Math.max(prev - 1, 0));
     }, 1000);
   };
+
+  useEffect(
+    () => () => {
+      if (timerRef.current !== null) {
+        clearInterval(timerRef.current);
+      }
+    },
+    [],
+  );
 
   const handleRequestCode = () => {
     const result = signUpSchema.innerType().shape.phoneNumber.safeParse(values.phoneNumber);
@@ -66,7 +84,13 @@ const SignUpPage = () => {
     }
     verify(
       { phoneNumber: values.phoneNumber, code: values.code },
-      { onSuccess: () => setIsVerified(true) },
+      {
+        onSuccess: () => {
+          setIsVerified(true);
+          stopTimer();
+          setRemaining(0);
+        },
+      },
     );
   };
 
