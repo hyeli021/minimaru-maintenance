@@ -1,7 +1,9 @@
 'use client';
 
 import styled from '@emotion/styled';
+import { useId, useRef } from 'react';
 import type { ReactNode } from 'react';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 import color from '@/styles/color';
 import font from '@/styles/font';
 
@@ -14,12 +16,24 @@ interface ModalProps {
 }
 
 const Modal = ({ isOpen, title, onClose, children, width = '480px' }: ModalProps) => {
+  const contentRef = useRef<HTMLDivElement>(null);
+  const titleId = useId();
+
+  useFocusTrap(contentRef, isOpen, onClose);
+
   if (!isOpen) return null;
 
   return (
     <Backdrop onClick={onClose}>
-      <Content width={width} onClick={(e) => e.stopPropagation()}>
-        <Title>{title}</Title>
+      <Content
+        ref={contentRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        width={width}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <Title id={titleId}>{title}</Title>
         {children}
       </Content>
     </Backdrop>
