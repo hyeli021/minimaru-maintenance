@@ -36,3 +36,13 @@
 - AI 활용: 로딩 중 안내 문구를 보여주는 화면으로 교체, 홈에서는 제출 상태 로딩 중 버튼 비활성화
 - 직접 확인하고 고친 부분: 원서 페이지에 홈 페이지용 코드가 잘못 들어간 것을 발견해 삭제,결과 페이지에서 `useScheduleQuery`, `useResultQuery` import 누락을 `check-types` 에러로 확인하고 수정했다
 - 검증: `npm run check-types` 통과, 화면에서 직접 확인
+
+## 2026-12-03 - 확인 모달 키보드 접근성 개선
+
+- 요청 내용: 제출 확인 모달에서 Tab 포커스가 뒤 화면으로 빠지고 ESC로 닫히지 않는 문제 해결
+- AI 제안: 포커스 트랩 훅(`useFocusTrap`)을 만들어 공통 `Modal`에 적용하고, `role="dialog"` 등 접근성 속성 추가
+- 직접 확인하고 고친 부분:
+AI가 처음에 안내한 파일 구조와 실제 구조가 달라서, `SubmitConfirmModal`이 공통 `Modal`을 사용한다는 점을 확인하고 `Modal.tsx`에 적용했다
+  - 훅 호출이 조건부 `return null`보다 위에 오도록 위치를 맞뤘다
+  - `onClose`가 바뀌어도 포커스가 다시 튀지 않도록 ref로 처리했다
+- 검증: `npm run check-types` 통과, 모달에서 Tab·ESC·포커스 복귀 직접 확인
