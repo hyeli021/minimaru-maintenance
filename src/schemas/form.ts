@@ -61,13 +61,17 @@ export const gradeSchema = z.object({
   volunteerHours: count,
 });
 
+const gedScore = z
+  .string()
+  .trim()
+  .min(1, '과목별 점수를 입력해주세요.')
+  .refine((value) => {
+    const score = Number(value);
+    return Number.isFinite(score) && score >= 0 && score <= 100;
+  }, '0~100 사이의 점수를 입력해주세요.');
+
 export const gedScoreSchema = z.object(
-  Object.fromEntries(
-    SUBJECTS.map((subject) => [
-      subject,
-      z.coerce.number({ message }).min(0, message).max(100, message),
-    ]),
-  ),
+  Object.fromEntries(SUBJECTS.map((subject) => [subject, gedScore])),
 );
 
 const documentTextSchema = z
