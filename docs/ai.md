@@ -46,3 +46,11 @@ AI가 처음에 안내한 파일 구조와 실제 구조가 달라서, `SubmitCo
   - 훅 호출이 조건부 `return null`보다 위에 오도록 위치를 맞뤘다
   - `onClose`가 바뀌어도 포커스가 다시 튀지 않도록 ref로 처리했다
 - 검증: `npm run check-types` 통과, 모달에서 Tab·ESC·포커스 복귀 직접 확인
+
+## 2026-12-05 - 자기소개서·학업계획서 줄바꿈 글자 수 계산 수정
+- 요청 내용: 화면에서는 1000자 이내인데 제출 시 "글자 수 제한을 초과했습니다"로 거부되는 문제 해결
+- AI 활용: API 명세에서 서버가 줄바꿈을 `\r\n` 2자로 계산한다는 점을 확인하고, 화면 표시와 클라이언트 검증도 같은 기준으로 계산하도록 공통 함수를 두는 방향을 안내받았다
+- 직접 확인하고 고친 부분:
+  - `getDocumentLength`를 `src/utils/form.ts`에 추가해 `\r?\n`을 `\r\n`으로 치환한 뒤 길이를 계산하도록 서버 로직과 맞췄다
+  - `DocumentStep`의 글자 수 카운터·안내 문구와 `schemas/form.ts`의 `documentSchema` 검증에 적용했다
+- 검증: `npm run check-types`, `pnpm lint`, `pnpm build` 통과

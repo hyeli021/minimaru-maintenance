@@ -7,6 +7,7 @@ import type { FieldErrors } from '@/schemas/form';
 import color from '@/styles/color';
 import font from '@/styles/font';
 import type { FormDocument } from '@/types/form';
+import { getDocumentLength } from '@/utils/form';
 import { Description, ErrorText, FieldGroup, FieldLabel, StepSection, StepTitle } from '../styles';
 
 const FIELDS: { key: keyof FormDocument; label: string; placeholder: string }[] = [
@@ -28,7 +29,9 @@ const DocumentStep = ({ errors }: { errors: FieldErrors }) => {
   return (
     <StepSection>
       <StepTitle>자기소개서</StepTitle>
-      <Description>각 항목은 공백 포함 {DOCUMENT_MAX_LENGTH}자 이내로 작성해주세요.</Description>
+      <Description>
+        각 항목은 공백 포함 {DOCUMENT_MAX_LENGTH}자 이내로 작성해주세요. 줄바꿈은 2자로 계산합니다.
+      </Description>
       {FIELDS.map(({ key, label, placeholder }) => (
         <FieldGroup key={key}>
           <FieldLabel>{label}</FieldLabel>
@@ -43,7 +46,7 @@ const DocumentStep = ({ errors }: { errors: FieldErrors }) => {
           <Footer>
             {errors[key] ? <ErrorText>{errors[key]}</ErrorText> : <span />}
             <Count>
-              {document[key].length} / {DOCUMENT_MAX_LENGTH}
+              {getDocumentLength(document[key])} / {DOCUMENT_MAX_LENGTH}
             </Count>
           </Footer>
         </FieldGroup>
