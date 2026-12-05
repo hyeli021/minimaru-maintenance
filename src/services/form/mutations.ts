@@ -31,7 +31,7 @@ export const useSubmitFormMutation = () => {
       queryClient.invalidateQueries({ queryKey: ['formStatus'] });
       router.push('/form/complete');
     },
-    onError: () => alert('제출에 실패했습니다. 잠시 후 다시 시도해주세요.'),
+    onError: (error) => alert(getErrorMessage(error, '제출에 실패했습니다. 잠시 후 다시 시도해주세요.')),
   });
 };
 

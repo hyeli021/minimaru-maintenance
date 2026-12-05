@@ -3,8 +3,10 @@
 import styled from '@emotion/styled';
 import { useOverlay } from '@toss/use-overlay';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
+import Button from '@/components/common/Button';
 import PageLayout from '@/components/common/PageLayout';
 import FormController from '@/components/form/FormController';
 import ProgressBar from '@/components/form/ProgressBar';
@@ -27,6 +29,7 @@ import { useUserQuery } from '@/services/user/queries';
 import { formAtom, formStepAtom, isFormHydratedAtom, lastSavedAtAtom } from '@/stores';
 import color from '@/styles/color';
 import font from '@/styles/font';
+import { getPhase } from '@/utils/schedule';
 
 const FormPage = () => {
   const isLoggedIn = useLoginGuard();
@@ -97,6 +100,23 @@ const FormPage = () => {
     return (
       <PageLayout title="원서 작성">
         <Notice>원서를 준비하는 중입니다...</Notice>
+      </PageLayout>
+    );
+  }
+
+  const phase = getPhase(schedule);
+
+  if (phase !== 'APPLICATION') {
+    return (
+      <PageLayout title="원서 작성">
+        <Notice>
+          {phase === 'BEFORE_APPLICATION'
+            ? '아직 원서 접수 기간이 아닙니다.'
+            : '원서 접수 기간이 마감되었습니다.'}
+          <Link href="/">
+            <Button variant="secondary">홈으로</Button>
+          </Link>
+        </Notice>
       </PageLayout>
     );
   }
